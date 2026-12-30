@@ -31,8 +31,14 @@ async function getDomainFromProductDetail(id) {
   return domains.join(', ');
 }
 
+// decode HTML entities in an inert document, so no fetched markup ever gets inserted into the page
+function htmlToText(html) {
+  return new DOMParser().parseFromString(html, 'text/html').body.textContent;
+}
+
 function setDomain(element, domain) {
-  element.parentElement.parentElement.previousElementSibling.children[1].innerHTML = domain;
+  if (!domain) { return; }
+  element.parentElement.parentElement.previousElementSibling.children[1].textContent = htmlToText(domain);
   element.domain = domain;
 }
 
